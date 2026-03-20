@@ -922,6 +922,44 @@ body { background: #080400; color: #f5ead8; overflow-x: hidden; cursor: none; }
 .tablet--silver:hover .tablet__name { color: #C8C8C8; }
 .tablet--bronze:hover .tablet__name { color: #C8865A; }
 
+@media (max-width: 768px) {
+  .section-heading__overline {
+    font-size: 12px;
+    letter-spacing: .26em;
+  }
+
+  .section-heading__title {
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
+  }
+
+  .about-block__quote {
+    font-size: clamp(1.15rem, 4.2vw, 1.45rem);
+  }
+
+  .about-block__body {
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .sponsor-tier__label {
+    font-size: 11px;
+    letter-spacing: .24em;
+  }
+
+  .tablet__name {
+    font-size: 11px;
+    letter-spacing: .1em;
+  }
+
+  .tablet--gold .tablet__name {
+    font-size: 13px;
+  }
+
+  .tablet--silver .tablet__name {
+    font-size: 12px;
+  }
+}
+
 /* ── tier divider ── */
 .tier-divider { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 48px 0; }
 .tier-divider__line { flex: 1; height: 1px; display: block; }

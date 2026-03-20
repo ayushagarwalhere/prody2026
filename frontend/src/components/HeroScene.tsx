@@ -11,6 +11,13 @@ export default function HeroScene() {
   const heroRef = useRef<HTMLDivElement>(null);
   const scrollProgress = useRef(0);
 
+  const handleScrollDown = useCallback(() => {
+    window.scrollTo({
+      top: window.scrollY + window.innerHeight * 0.9,
+      behavior: "smooth",
+    });
+  }, []);
+
   const ticking = useRef(false);
   const handleScroll = useCallback(() => {
     if (ticking.current) return;
@@ -116,9 +123,68 @@ export default function HeroScene() {
             </span>
           </div>
         </div>
+
+        <button
+          type="button"
+          onClick={handleScrollDown}
+          aria-label="Scroll down"
+          className="scroll-down-btn z-50"
+        >
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M6 9l6 7 6-7"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
       </div>
 
       <style>{`
+  .scroll-down-btn {
+    position: fixed;
+    left: 50%;
+    margin-left: -22px;
+    bottom: 82px;
+    color: #d4a853;
+    background: rgba(8, 4, 0, 0.72);
+    border: 1px solid rgba(212, 168, 83, 0.75);
+    box-shadow: 0 0 18px rgba(212, 168, 83, 0.28);
+    border-radius: 999px;
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(3px);
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    animation: scrollArrowFloat 1.6s ease-in-out infinite;
+  }
+
+  .scroll-down-btn:hover {
+    transform: translateY(-2px);
+    border-color: rgba(212, 168, 83, 0.85);
+    background: rgba(8, 4, 0, 0.55);
+  }
+
+  @keyframes scrollArrowFloat {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(5px);
+    }
+  }
+
   @media (max-width: 768px) {
     .hero-shell {
       flex-direction: column;
@@ -136,6 +202,9 @@ export default function HeroScene() {
     }
 
     .hero-text {
+      position: relative !important;
+      top: auto !important;
+      left: auto !important;
       width: 100%;
       min-height: 42vh;
       transform: none !important;
@@ -144,6 +213,18 @@ export default function HeroScene() {
       align-items: center;
       justify-content: center;
       text-align: center;
+    }
+
+    .hero-text > div {
+      align-items: center;
+    }
+
+    .hero-text > div > span {
+      margin-left: 0 !important;
+    }
+
+    .scroll-down-btn {
+      bottom: 88px;
     }
   }
 `}</style>
